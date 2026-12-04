@@ -101,12 +101,12 @@ export const WORDS = {
   },
   approve: {
     title: "approve device",
-    // Board 15 names the new device in the slab line; a device that sent no name is called this.
+    // The slab line names the new device; a device that sent no name is called this.
     unnamed: "A new device",
     text: "Type the code the new device is showing. This stops Nexus's server slipping in a device of its own.",
     nothingSent: "Nothing is sent to the new device until the code is right.",
     wrongCode: "That is not the code on the new device, so nothing was sent. Read it again from its screen. If it keeps failing, cancel and start again on the new device.",
-    // Not drawn on a board yet: several devices are waiting, and none is.
+    // Not drawn in the design yet: several devices are waiting, and none is.
     chooseLine: "Which device?",
     chooseText: "More than one new device is waiting. Pick the one you are looking at.",
     another: "Not this one",
@@ -114,7 +114,7 @@ export const WORDS = {
     noneText: "On the new device, choose to ask another device to approve it. It shows up here by its name.",
     again: "Look again",
   },
-  // Boards 31 and 31a: an agent that joined (`nexus-agent join`) is named by what it was added as, and is given the key by typing its code.
+  // Giving an agent the key: an agent that joined (`nexus-agent join`) is named by what it was added as, and is given the key by typing its code.
   agentKey: {
     title: "give the key",
     joined: (name: string) => `${name} has joined.`,
@@ -620,9 +620,9 @@ export class SetupScreens {
   }
 
   /**
-   * Boards 31 and 31a: the agent that joined is chosen, and the person types its agent code to give it the key. There is no Give button: the
+   * Giving an agent the key: the agent that joined is chosen, and the person types its agent code to give it the key. There is no Give button: the
    * code is checked when the tenth character is typed or the whole code is pasted. A code that is not the agent's turns every box red and
-   * says so (31a); typing again clears the red, and there is no counter and no lock-out. What else Nexus refused with is its own words.
+   * says so; typing again clears the red, and there is no counter and no lock-out. What else Nexus refused with is its own words.
    */
   #agentKeyScreen(state: Extract<SetupState, { step: "approve-device" }>, agent: WaitingName): HTMLElement {
     const w = WORDS.agentKey;

@@ -1,18 +1,18 @@
 // @vitest-environment happy-dom
 //
-// Boards 31 and 31a, the owner giving an agent that joined the key, drawn over a stand-in for the setup controller (screens-world.ts) at
-// the state those boards are for: the words on the screen in the order they are read, the boxes and which of them are red, the buttons,
-// and what typing, pasting and tapping send the controller. This is each board compared with its drawing, element by element; the
+// The owner giving an agent that joined the key, in its two states (give the key, and wrong agent code), drawn over a stand-in for the setup
+// controller (screens-world.ts) at each state: the words on the screen in the order they are read, the boxes and which of them are red, the buttons,
+// and what typing, pasting and tapping send the controller. This is each screen compared with its drawing, element by element; the
 // drawing is not in this repository, so what it says is written out here. The agent's name and every code are made up for the test.
 //
-// Board 31: slab "give the key", the line "<name> has joined.", a card with "Type <name>'s code here to give it the key.", AGENT CODE in
+// Give the key: slab "give the key", the line "<name> has joined.", a card with "Type <name>'s code here to give it the key.", AGENT CODE in
 // ten boxes grouped 4, 4, 2 (44 px high, radius 8, the box being typed in outlined in teal with an ink caret), "This makes sure the key goes
 // to <name> and no one else." and the quiet Cancel pill at the right. There is no Give button: the tenth character, or the whole code
-// pasted, is checked. Board 31a: every box red (fill #FDECEE, 2 px outline #D1293D), "That code does not match.", and a red box headed
+// pasted, is checked. Wrong agent code: every box red (fill #FDECEE, 2 px outline #D1293D), "That code does not match.", and a red box headed
 // "<name> does not get the key" that says what it could mean and what to do. Nothing is handed over; typing again is allowed with no
 // counter and no lock-out, so after a second wrong try the same screen stays.
 //
-// Set PICTURES_DIR to a folder and the test also writes each board out there as a page (the screen and styles.css), for looking at.
+// Set PICTURES_DIR to a folder and the test also writes each screen out there as a page (the screen and styles.css), for looking at.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -35,10 +35,10 @@ function picture(name: string, root: HTMLElement): void {
 const wrongBoxes = (root: HTMLElement): number => root.querySelectorAll(".nx-box--wrong").length;
 const shape = (root: HTMLElement): number[] => [...root.querySelectorAll(".nx-code__group")].map((group) => group.querySelectorAll(".nx-box").length);
 
-describe("board 31: give the key", () => {
+describe("give the key", () => {
   it("names the agent that joined, asks for its agent code in ten empty boxes grouped 4, 4, 2, says why, and has Cancel only", async () => {
     const { root } = await openScreens(asking(null), "approve");
-    picture("board-31", root);
+    picture("give-the-key", root);
     expect(words(root)).toEqual([
       "nexus",
       "give the key",
@@ -102,7 +102,7 @@ describe("board 31: give the key", () => {
   });
 });
 
-describe("board 31a: wrong agent code", () => {
+describe("wrong agent code", () => {
   /** A code typed, and the controller saying it is not the agent's. */
   async function wrongOnce() {
     const open = await openScreens(asking(null), "approve");
@@ -113,7 +113,7 @@ describe("board 31a: wrong agent code", () => {
 
   it("turns all ten boxes red, keeps what was typed, says That code does not match, and the red box says what it could mean and what to do", async () => {
     const { root } = await wrongOnce();
-    picture("board-31a", root);
+    picture("wrong-agent-code", root);
     expect(wrongBoxes(root)).toBe(10);
     expect(words(root)).toEqual([
       "nexus",
@@ -128,7 +128,7 @@ describe("board 31a: wrong agent code", () => {
     ]);
     expect(root.querySelector(".nx-note--fault"), "the red box").not.toBeNull();
     expect(root.querySelector(".nx-note__head")?.textContent).toBe("ledger does not get the key");
-    expect(words(root), "the reason line of board 31 is replaced").not.toContain("This makes sure the key goes to ledger and no one else.");
+    expect(words(root), "the reason line of the give-the-key screen is replaced").not.toContain("This makes sure the key goes to ledger and no one else.");
     expect(buttons(root)).toEqual(["Cancel"]);
   });
 
@@ -145,7 +145,7 @@ describe("board 31a: wrong agent code", () => {
     expect(boxes(root, "device")).toHaveLength(10);
   });
 
-  it("says Nexus's own words under the boxes, and not board 31a, when Nexus refused for another reason", async () => {
+  it("says Nexus's own words under the boxes, and not the wrong-agent-code screen, when Nexus refused for another reason", async () => {
     const { root, setup } = await openScreens(asking(null), "approve");
     typeInto(root, "device", CODE);
     const gone = "That sign-in has run out or was answered already. Start it again on the new device.";
@@ -157,7 +157,7 @@ describe("board 31a: wrong agent code", () => {
   });
 });
 
-describe("boards 31 and 31a: the drawing's values, written out", () => {
+describe("giving an agent the key: the drawing's values, written out", () => {
   const token = (name: string): string => new RegExp(`${name}:\\s*([^;]+);`).exec(STYLES)![1]!.trim();
 
   it("uses the drawing's teal, ink, ground, red fill, red outline and red heading", () => {

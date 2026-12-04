@@ -94,7 +94,7 @@ def block() -> str:
     head = (
         "/* ── the typefaces ──────────────────────────────────────────────────────────────── */\n"
         "/* Unbounded, Instrument Sans and JetBrains Mono, cut down to the weights and the Latin letters the screens use and written\n"
-        " * in below, so the screens look the same in Obsidian as on the approval page and the boards. Each is under the SIL Open Font\n"
+        " * in below, so the screens look the same in Obsidian as on the approval page and in the design reference. Each is under the SIL Open Font\n"
         " * License 1.1; its copyright line and the licence text follow the rules, as the licence asks. */\n"
     )
     tail = "/* The licence of each typeface, unchanged from its project's OFL.txt (kept beside the fonts in server/public/nexus/fonts).\n *\n" + "\n *\n".join(licences) + "\n */\n"

@@ -1,11 +1,11 @@
-/* THE NEXUS PAGE'S OWN STYLESHEET, as drawn on boards 26 to 30 (docs/design/nexus-page; the values are those boards' own). It holds only what the approval
+/* THE NEXUS PAGE'S OWN STYLESHEET, as drawn in the design reference (docs/design/nexus-page; the values are its own). It holds only what the approval
    page's stylesheet (approve.css, loaded first) has no part for: the top bar's buttons, the cards of who is connected, a device
    waiting, the add-an-agent form and its command, the tabs and the Undo bar. Every colour, space, radius and font is read from the
-   token variables (approve.css declares most; the few the boards need and the approval page does not are declared just below), so
-   the two pages change together, and the page has no dark set (the boards are drawn light only). */
+   token variables (approve.css declares most; the few the design needs and the approval page does not are declared just below), so
+   the two pages change together, and the page has no dark set (the design is drawn light only). */
 
 :root {
-  /* The red of a refused name (board 27a: #DC2626; the approval page's own fault red is a different one), the grey of a field's example
+  /* The red of a refused name (#DC2626; the approval page's own fault red is a different one), the grey of a field's example
      word, the thin rule between a card's rows, and the shadow under the Add button on the slab. */
   --fault-line: #dc2626;
   --placeholder: #85858b;
@@ -104,7 +104,7 @@
 }
 
 /* Under what a view shows there is room that takes up what the screen has left, and is never less than 8 px, so the tabs are never against
-   the last card. Where the view puts something in that room itself (the one line of board 26a, the Remove agent of board 29), there is none. */
+   the last card. Where the view puts something in that room itself (the one line of the only-you list, the Remove agent of an agent's own view), there is none. */
 .view::after {
   content: "";
   flex: 1 1 auto;
@@ -141,7 +141,7 @@
   box-shadow: 0 1px 3px var(--card-shadow);
 }
 
-/* The card's title: the owner as "you", or the agent's name. An agent's is a button that opens it (board 29). */
+/* The card's title: the owner as "you", or the agent's name. An agent's is a button that opens it. */
 .person__name {
   margin: 0;
   font-family: var(--font-display);
@@ -211,7 +211,7 @@
 
 .device .pill { flex-shrink: 0; }
 
-/* Board 26a: nobody but the owner. One line and one button, in the room the cards would have. */
+/* Only the owner is connected. One line and one button, in the room the cards would have. */
 .only-you {
   display: flex;
   flex: 1 1 auto;

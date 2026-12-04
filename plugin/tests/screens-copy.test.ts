@@ -2,8 +2,8 @@
 //
 // A code the person has to carry to another device (the device code on the waiting screen, the matching code on the
 // approved screen) can be copied: it is text they can select, and a Copy button on the label's row puts exactly the code on the clipboard
-// and says Copied for two seconds. The Recovery Key's own Copy key is held by screens-flows.test.ts. The boards draw no Copy beside a
-// code, so it is the quiet pill of board 7's Copy key.
+// and says Copied for two seconds. The Recovery Key's own Copy key is held by screens-flows.test.ts. The design draws no Copy beside a
+// code, so it is the quiet pill of the Recovery Key's Copy key.
 
 import { afterEach, describe, expect, it } from "vitest";
 import { COPIED_FOR_MS } from "../src/copied";
@@ -38,7 +38,7 @@ function copyOf(code: Element, selected: string | null): string {
   return given["text/plain"]!;
 }
 
-describe("the device code on the waiting screen (board 14)", () => {
+describe("the device code on the waiting screen", () => {
   it("is the one code, with a Copy button on the label's row, and the whole code is text in the page", async () => {
     const { root } = await openScreens(WAITING);
     expect(buttons(root)).toEqual(["Copy", "Cancel"]);
@@ -98,7 +98,7 @@ describe("the device code on the waiting screen (board 14)", () => {
   });
 });
 
-describe("the matching code on the approved screen (board 17)", () => {
+describe("the matching code on the approved screen", () => {
   it("has a Copy button that puts exactly the code on the clipboard and says Copied", async () => {
     const { root, copied } = await openScreens(APPROVED);
     expect(buttons(root)).toEqual(["Copy", "Done"]);

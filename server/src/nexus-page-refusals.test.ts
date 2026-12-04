@@ -1,6 +1,6 @@
 // What the Nexus page says when Nexus refuses a call: Nexus's own words, as it sent them, on the page, in the place the owner is looking
 // (a code that ran out above the list, a remove that was turned down, a refusal Nexus words itself under the name box); and, for a name that
-// is already an agent, the words drawn on board 27a. The page's own HTML and script,
+// is already an agent, the words the design draws for it. The page's own HTML and script,
 // as the Worker serves them, are run against the fake Nexus (__fixtures__/nexus-page-answers.ts), whose words are the real routes' words
 // (nexus-page.test.ts holds the fake to them). What the page looks like is looked at in e2e/nexus.spec.ts.
 
@@ -29,7 +29,7 @@ async function addAgentNamed(page: Awaited<ReturnType<typeof ownersPage>>, name:
 }
 
 describe("the Nexus page shows Nexus's own words for a refused call", () => {
-  it("a name already an agent: the words drawn on board 27a under the name box in red, the name is left to be changed, Add is dim, and no command is shown", async () => {
+  it("a name already an agent: the words the design draws for it under the name box in red, the name is left to be changed, Add is dim, and no command is shown", async () => {
     const fake = new FakeNexus({ knownOwner: true });
     const page = await ownersPage(fake);
     await addAgentNamed(page, WORKED.agent);

@@ -235,8 +235,8 @@ body {
   color: var(--ink);
 }
 
-/* The owner-secret card: one field, in the look of a code box, and one button. Not drawn on a board yet. The box being typed in
-   has a teal outline, and a wrong secret turns it red, as a wrong code does on board 16. */
+/* The owner-secret card: one field, in the look of a code box, and one button. Not drawn in the design reference yet. The box being typed in
+   has a teal outline, and a wrong secret turns it red, as a wrong code does in the plugin's code boxes. */
 .owner {
   display: flex;
   flex-direction: column;

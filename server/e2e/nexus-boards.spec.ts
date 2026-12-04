@@ -1,10 +1,10 @@
-// The Nexus page, one test for each state the boards 26 to 30 draw (docs/design/nexus-page), reached in a real browser at the width the boards are
+// The Nexus page, one test for each state the design reference draws (docs/design/nexus-page), reached in a real browser at the width the boards are
 // drawn at, 375 px, at twice the size. Each test gets the page into the state, checks what the board says is on it (its words, its buttons, what is
 // not there), and holds a screenshot of the page against the board's own picture: the share of pixels that differ must stay small, and the page, the
 // picture and where they differ are attached to the test, side by side, for a person to look at. The people, dates and codes are the boards' own
 // sample data (nexus-page-answers.ts, BOARD), used only so the same screen is drawn.
 //
-// The Undo wait is passed with Playwright's clock (`page.clock`), not by waiting. The progress bar of board 28 moves while Nexus waits; for the
+// The Undo wait is passed with Playwright's clock (`page.clock`), not by waiting. The progress bar of the agent-added card moves while Nexus waits; for the
 // picture it is held still, as a person who asks for less motion sees it.
 //
 // Run it with: npm run test:browser --workspace nexus-server   (on the build box: through playwright-turn.sh).
@@ -32,7 +32,7 @@ test.use({
   deviceScaleFactor: 2,
 });
 
-// A person who asks for less motion sees the progress bar of board 28 standing where it is drawn, which is what the picture shows.
+// A person who asks for less motion sees the progress bar of the agent-added card standing where it is drawn, which is what the picture shows.
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
 });
@@ -93,9 +93,9 @@ async function expectTabs(page: Page, open: "connected" | "settings"): Promise<v
 /** The page's own text, for what must not be on it. */
 const wholeText = (page: Page) => page.locator("body").innerText();
 
-// ── the list: boards 26, 26a, 26b, 26c ────────────────────────────────────────
+// ── the list ──────────────────────────────────────────────────────────────────
 
-test("board 26, connected: you, then each agent, each in its own card with its devices, Add and the Ask sparkle on the bar", async ({ page }, testInfo) => {
+test("connected: you, then each agent, each in its own card with its devices, Add and the Ask sparkle on the bar", async ({ page }, testInfo) => {
   await opened(page, 648);
 
   await expectSlab(page, "connected");
@@ -137,11 +137,11 @@ test("board 26, connected: you, then each agent, each in its own card with its d
   await expect(page.locator("#back")).toBeHidden();
   await expectTabs(page, "connected");
   await expect(page.locator(".strip")).toHaveCount(0);
-  await expectNoSidewaysScroll(page, "board 26");
+  await expectNoSidewaysScroll(page, "the list");
   await expectLikeBoard(page, testInfo, "26-nexus-connected-light", 648);
 });
 
-test("board 26a, only you: just the owner's card, one line and a main Add an agent that opens the add form (and so does Add on the bar)", async ({ page }, testInfo) => {
+test("only you: just the owner's card, one line and a main Add an agent that opens the add form (and so does Add on the bar)", async ({ page }, testInfo) => {
   await opened(page, 639, { identities: boardIdentities().slice(0, 1) });
 
   await expect(page.locator(".person__name")).toHaveText(["you"]);
@@ -182,7 +182,7 @@ test("a list with an agent is not the only-you list", async ({ page }) => {
   await expect(page.locator(".only-you")).toBeHidden();
 });
 
-test("board 26b, a device waiting: a strip at the top outlined in teal with the device and its code, Allow and Deny, and the list's line gives way to it", async ({ page }, testInfo) => {
+test("a device waiting: a strip at the top outlined in teal with the device and its code, Allow and Deny, and the list's line gives way to it", async ({ page }, testInfo) => {
   const fake = await opened(page, 735, { waiting: [{ ...BOARD.waiting }] });
 
   await expect(page.locator(".strip")).toHaveCount(1);
@@ -213,10 +213,10 @@ test("board 26b, a device waiting: a strip at the top outlined in teal with the 
   await expect(deny).toHaveCount(0);
 });
 
-test("board 26b, Deny; a device keeps Allow and Deny, and an agent's sign-in says whose it wants to be, gives the key's place instead of Allow, and keeps Deny", async ({ page }) => {
+test("Deny; a device keeps Allow and Deny, and an agent's sign-in says whose it wants to be, gives the key's place instead of Allow, and keeps Deny", async ({ page }) => {
   const fake = await opened(page, 735, { waiting: [{ ...BOARD.waiting }, { code: "PQRS-TUVW", label: "scribe-box", identity: "scribe", deviceKey: null, deviceCode: "PQRS-TUVW" }] });
   await expect(page.locator(".strip__words")).toHaveText(["iPhone wants in", "scribe-box wants in as scribe"]);
-  // The device keeps Allow and Deny; the agent's sign-in has Deny and the words of board 28a, and no Allow: it is let in in Obsidian.
+  // The device keeps Allow and Deny; the agent's sign-in has Deny and the words for an agent that joined, and no Allow: it is let in in Obsidian.
   await expect(page.getByRole("button", { name: "Allow iPhone", exact: true })).toHaveCount(1);
   await expect(page.getByRole("button", { name: "Deny iPhone", exact: true })).toHaveCount(1);
   await expect(page.getByRole("button", { name: "Allow scribe-box", exact: true })).toHaveCount(0);
@@ -240,7 +240,7 @@ test("board 26b, Deny; a device keeps Allow and Deny, and an agent's sign-in say
   expect(fake.callsTo("device/approve"), "nothing on this page ever allowed an agent").toEqual([]);
 });
 
-test("board 26c, removed: the row is gone at once and an ink bar above the tabs says MacBook removed with Undo in teal; Undo puts it back, and after eight seconds the removal stays", async ({ page }, testInfo) => {
+test("removed: the row is gone at once and an ink bar above the tabs says MacBook removed with Undo in teal; Undo puts it back, and after eight seconds the removal stays", async ({ page }, testInfo) => {
   const fake = await opened(page, 640);
 
   await page.getByRole("button", { name: "Remove MacBook", exact: true }).click();
@@ -277,9 +277,9 @@ test("board 26c, removed: the row is gone at once and an ink bar above the tabs 
   await expect(page.locator(".device__label")).toHaveText(["iPhone", "Mac mini", "lab-m"]);
 });
 
-// ── adding an agent: boards 27, 27a, 28, 28a ──────────────────────────────────
+// ── adding an agent ───────────────────────────────────────────────────────────
 
-test("board 27, add an agent: a back chevron before the title, the Ask sparkle alone on the right, one pill field with scribe in grey, and Add dim until the name is good", async ({ page }, testInfo) => {
+test("add an agent: a back chevron before the title, the Ask sparkle alone on the right, one pill field with scribe in grey, and Add dim until the name is good", async ({ page }, testInfo) => {
   await opened(page, 639);
   await page.locator("#add-open").click();
 
@@ -320,10 +320,10 @@ test("board 27, add an agent: a back chevron before the title, the Ask sparkle a
   await field.fill("");
   await expect(add).toBeDisabled();
   await page.getByRole("button", { name: "Back", exact: true }).click();
-  await expect(page.locator("#title"), "the chevron goes back to board 26").toHaveText("connected");
+  await expect(page.locator("#title"), "the chevron goes back to the list").toHaveText("connected");
 });
 
-test("board 27a, name taken: the line under the field turns red and says there's already an agent called scribe, the outline turns red and Add stays dim; typing another name clears it at once", async ({ page }, testInfo) => {
+test("name taken: the line under the field turns red and says there's already an agent called scribe, the outline turns red and Add stays dim; typing another name clears it at once", async ({ page }, testInfo) => {
   const fake = await opened(page, 639);
   await page.locator("#add-open").click();
   await page.locator("#agent-name").pressSequentially("scribe");
@@ -345,7 +345,7 @@ test("board 27a, name taken: the line under the field turns red and says there's
   await expect(page.locator("#add-go")).toBeEnabled();
 });
 
-test("board 28, agent added, waiting: the command to run on the agent in a code box with Copy, and under a thin line waiting for it with the bar", async ({ page }, testInfo) => {
+test("agent added, waiting: the command to run on the agent in a code box with Copy, and under a thin line waiting for it with the bar", async ({ page }, testInfo) => {
   const fake = await opened(page, 639, { identities: boardIdentities().slice(0, 1) });
   await page.locator("#add-open").click();
   await page.locator("#agent-name").pressSequentially("scribe");
@@ -381,7 +381,7 @@ test("board 28, agent added, waiting: the command to run on the agent in a code 
   await expect(page.locator("#copy")).toHaveText("Copy");
 });
 
-test("board 28, the bar moves while Nexus waits, and stands still for a person who asks for less motion", async ({ page, browser }) => {
+test("the bar moves while Nexus waits, and stands still for a person who asks for less motion", async ({ page, browser }) => {
   await opened(page, 639, { identities: boardIdentities().slice(0, 1) });
   await page.locator("#add-open").click();
   await page.locator("#agent-name").pressSequentially("scribe");
@@ -400,7 +400,7 @@ test("board 28, the bar moves while Nexus waits, and stands still for a person w
   await context.close();
 });
 
-test("board 28a, agent joined, key to hand over: once the agent has a working device the card says so and sends the person to Obsidian, with no key, no field and no button", async ({ page }, testInfo) => {
+test("agent joined, key to hand over: once the agent has a working device the card says so and sends the person to Obsidian, with no key, no field and no button", async ({ page }, testInfo) => {
   const fake = await opened(page, 640, { identities: boardIdentities().slice(0, 1) });
   await page.locator("#add-open").click();
   await page.locator("#agent-name").pressSequentially("scribe");
@@ -415,7 +415,7 @@ test("board 28a, agent joined, key to hand over: once the agent has a working de
   await expect(page.getByRole("button", { name: "Allow Mac mini", exact: true }), "an agent has no Allow here").toHaveCount(0);
   await expect(page.getByRole("button", { name: "Deny Mac mini", exact: true })).toHaveCount(1);
   await expect(page.locator("#command"), "still waiting").toBeVisible();
-  // In Obsidian the owner lets it in, with the key (board 31): Nexus now has a device for scribe, and the page, asking again, says so.
+  // In Obsidian the owner lets it in, with the key: Nexus now has a device for scribe, and the page, asking again, says so.
   expect(fake.answer("POST", "device/approve", { code: "PQRS-TUVW" }, null).status).toBe(200);
   await page.clock.runFor(5_000);
 
@@ -439,9 +439,9 @@ test("board 28a, agent joined, key to hand over: once the agent has a working de
   await expect(page.locator(".device__label")).toHaveText(["iPhone", "MacBook", "Mac mini"]);
 });
 
-// ── one agent: boards 29 and 29a ──────────────────────────────────────────────
+// ── one agent ─────────────────────────────────────────────────────────────────
 
-test("board 29, an agent: tapping scribe on the list opens its card with its devices, when it joined and Remove agent at the bottom; the chevron goes back", async ({ page }, testInfo) => {
+test("an agent: tapping scribe on the list opens its card with its devices, when it joined and Remove agent at the bottom; the chevron goes back", async ({ page }, testInfo) => {
   await opened(page, 640);
   await page.getByRole("button", { name: "scribe", exact: true }).click();
 
@@ -465,7 +465,7 @@ test("board 29, an agent: tapping scribe on the list opens its card with its dev
   await expect(page.locator(".person__name")).toHaveText(["you", "scribe", "lab-m"]);
 });
 
-test("board 29a, agent removed: Remove agent puts the person back on the list without scribe, with an ink bar saying scribe removed, its devices stopped and Undo; Undo brings it back, left alone it stays removed after eight seconds", async ({ page }, testInfo) => {
+test("agent removed: Remove agent puts the person back on the list without scribe, with an ink bar saying scribe removed, its devices stopped and Undo; Undo brings it back, left alone it stays removed after eight seconds", async ({ page }, testInfo) => {
   const fake = await opened(page, 639);
   await page.getByRole("button", { name: "scribe", exact: true }).click();
   await page.getByRole("button", { name: "Remove agent", exact: true }).click();
@@ -491,9 +491,9 @@ test("board 29a, agent removed: Remove agent puts the person back on the list wi
   expect(fake.identities.map((who) => who.name)).toEqual(["nial", "lab-m"]);
 });
 
-// ── Settings: board 30 ────────────────────────────────────────────────────────
+// ── Settings ──────────────────────────────────────────────────────────────────
 
-test("board 30, settings: the last tab, Aus Apps in place of the sparkle, and Sign out; the rows that need the key are not built", async ({ page }, testInfo) => {
+test("settings: the last tab, Aus Apps in place of the sparkle, and Sign out; the rows that need the key are not built", async ({ page }, testInfo) => {
   await opened(page, 639);
   await page.getByRole("button", { name: "settings", exact: true }).click();
 
@@ -526,7 +526,7 @@ test("board 30, settings: the last tab, Aus Apps in place of the sparkle, and Si
   await expectTabs(page, "connected");
 });
 
-test("board 30, Sign out lets go of the owner secret the page holds and asks for it again, with nothing of Nexus's left on the page", async ({ page }) => {
+test("Sign out lets go of the owner secret the page holds and asks for it again, with nothing of Nexus's left on the page", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 639 });
   const fake = await serve(page);
   await open(page);

@@ -34,7 +34,7 @@
 //   approve-device     This device is unlocked and ready to approve another: `devices` are the ones waiting, by name, `device` the one chosen (the
 //                      only one, or the pick); the device code the new device shows is typed, and that is
 //                      all. `problem` is the ApprovalError's reason for the last refusal. A waiting sign-in that is an agent that joined
-//                      (`agent` is true, and `name` is the agent's name) is given the key the same way and is drawn as boards 31 and 31a.
+//                      (`agent` is true, and `name` is the agent's name) is given the key the same way and is drawn as the give-the-key screen.
 //   device-approved    The other device was approved. `code` is the matching code to show here and type on the new device.
 //   approve-agent      This device is unlocked and ready to approve an agent: the agent's public key is pasted.
 //   agent-approved     The vault key is sealed to the agent's key. `approval` is for the person to save beside the agent's private key

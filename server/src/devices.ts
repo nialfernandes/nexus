@@ -67,7 +67,7 @@ export const MAX_APPROVAL_BYTES = 2048;
 const CODE_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
 /**
- * A code that is finished is a 410, and the server says which kind in its own words (boards 4 and 5 of the approval page draw them) and
+ * A code that is finished is a 410, and the server says which kind in its own words (the approval page draws them) and
  * in `reason` beside them, so a page or a device can act on it. One that nobody answered in ten minutes ran out; one that was answered
  * (allowed, denied or collected) was already used, even if its time is also up.
  */

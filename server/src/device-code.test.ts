@@ -1,6 +1,6 @@
 // The code the new device shows for its own key, and the approval page's use of it: GET /device/pending carries `deviceCode`, worked
 // out by the server from the public key the device sent, so the page can show the owner the same code as the new device's screen
-// (boards 1 and 14: one code, ten symbols). The server holds no encryption library, so the code is made from the host's SHA-256 and
+// (one code, ten symbols). The server holds no encryption library, so the code is made from the host's SHA-256 and
 // the one function the encryption package writes it with; this file holds that to the codes the real `deviceKeyCode` gave for real
 // keys (__fixtures__/device-keys.ts says how they were made).
 // Through the real Worker (see __fixtures__/identity-world.ts for the shape).

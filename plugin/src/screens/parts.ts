@@ -13,7 +13,7 @@ export const MARK = "nexus";
 
 /**
  * The whole screen: the slab (one slim line: the mark, a thin divider, the title), then the body holding the line under the title and
- * the cards. The line used to sit in the slab; the boards now draw it as the first line of the body, and still call it the slab line.
+ * the cards. The line used to sit in the slab; the design now draws it as the first line of the body, and still calls it the slab line.
  */
 export function screen(title: string, line: string, ...cards: Child[]): HTMLElement {
   return el(
@@ -130,7 +130,7 @@ export interface CopyButton {
  * A code to be read and copied, not typed: sand-grey boxes, one per character. The whole code is one label to a screen reader. The boxes
  * are text a person can select (one tap selects the whole code, and copying it gives the characters with nothing between them, where
  * a plain copy of boxes would put a line break after each), and `copy` puts a Copy button on the label's row that puts the same
- * characters on the clipboard. The boards draw no Copy beside a code, so it is the quiet pill of board 7's Copy key, made the same way.
+ * characters on the clipboard. The design draws no Copy beside a code, so it is the quiet pill of the Recovery Key's Copy key, made the same way.
  */
 export function readCode(name: string, code: string, copy?: CopyButton): HTMLElement {
   const characters = [...code];

@@ -2,7 +2,7 @@
 //
 //   The owner's Mac is a first run that holds the vault key and has saved a note. The owner adds the agent `scribe` (the identity the Nexus
 //   page makes). On the agent, `nexus-agent join scribe` (the real command, packages/agent) makes its key pair, starts a sign-in with the
-//   public key, prints its agent code and sign-in code, and waits. The owner opens Approve a device in the plugin: board 31, "scribe has
+//   public key, prints its agent code and sign-in code, and waits. The owner opens Approve a device in the plugin: the give-the-key screen, "scribe has
 //   joined.", and types scribe's agent code into the ten boxes; the plugin works out the code of the key Nexus lists for that sign-in, seals the
 //   vault key to it and sends the approval through the approval the plugin already sends when it approves a device. The screen closes, `join`
 //   ends with done and the four values on standard output, and scribe, with only those values, reads the note the owner saved, and a note the
@@ -62,9 +62,9 @@ describe("an agent joins", () => {
         expect(printed.stdout, "no value is printed before the key is given").toBe("");
         const code = agentCodeIn(printed.stderr);
 
-        // The owner opens Approve a device: one sign-in waits, and it is scribe's, so it is board 31.
+        // The owner opens Approve a device: one sign-in waits, and it is scribe's, so it is the give-the-key screen.
         await owner.screens.start("approve");
-        await until("board 31", () => title(owner.root) === "give the key", () => mac.setup.state);
+        await until("the give-the-key screen", () => title(owner.root) === "give the key", () => mac.setup.state);
         expect(words(owner.root)).toEqual([
           "nexus",
           "give the key",

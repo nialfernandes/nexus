@@ -28,7 +28,7 @@ assets, not at an address the page answers.
 
 ## The plugin's copies
 
-The Obsidian plugin (`plugin/`) carries cut-down copies of the same three fonts, so its screens look as the boards do in an
+The Obsidian plugin (`plugin/`) carries cut-down copies of the same three fonts, so its screens look as the design does in an
 app that has none of them: each is cut to the weights and the Latin characters the screens use (`plugin/tools/embed-fonts.py`
 reads the files in this folder and writes them) and is written into `plugin/styles.css` as a base64 `@font-face`. Because a
 plugin is three files, the licence text of each typeface is written into `styles.css` too, unchanged, just after the rules

@@ -1,4 +1,4 @@
-// Two things a stranger or a forgotten approval must not be able to do to the device sign-in (card #707, #706):
+// Two things a stranger or a forgotten approval must not be able to do to the device sign-in:
 //
 //   1. Fill the waiting list. Starting a sign-in needs no credential, so besides the count of all sign-ins waiting (200) there is a
 //      count per caller: at most MAX_WAITING_PER_CALLER from one address at a time, a 429 in plain words, while another address can
