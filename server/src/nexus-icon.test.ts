@@ -1,4 +1,4 @@
-// The Nexus app icon (nialfernandes #826): four files in public/nexus (icon.svg, icon-192.png, icon-512.png, apple-touch-icon.png) that the
+// The Nexus app icon: four files in public/nexus (icon.svg, icon-192.png, icon-512.png, apple-touch-icon.png) that the
 // Worker serves to anyone beside the pages, as it serves the stylesheets, and that the head of both pages (the Nexus page and the approval page)
 // names: the tab's icon, the sized PNGs, and the one a phone's home screen takes. The top bar's mark on the drawn boards is the word "nexus" in
 // type, not the icon, so the page does not draw the icon there. Through the Nexus Worker with the stand-in for the asset server
