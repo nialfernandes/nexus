@@ -58,7 +58,7 @@ async function until(what: string, done: () => boolean, where: () => unknown = (
 }
 
 const title = (root: HTMLElement): string => root.querySelector(".nx-slab__title")?.textContent ?? "";
-/** The line the boards call the slab line (first in the body). */
+/** The line the design calls the slab line (first in the body). */
 const line = (root: HTMLElement): string => root.querySelector(".nx-slab__line")?.textContent ?? "";
 /** The characters of the read-only code with this name on the screen. */
 const shownCode = (root: HTMLElement, name: string): string => {
@@ -80,7 +80,7 @@ describe("adding a device with one code", () => {
 
     b.whenWaiting = async (pause) => {
       if (pause !== 1) return;
-      // B's screen (board 14): one code, with Copy.
+      // B's screen: one code, with Copy.
       expect(title(onB.root)).toBe("new device");
       const device = shownCode(onB.root, "Device code");
       expect(device).toHaveLength(10);
@@ -92,17 +92,17 @@ describe("adding a device with one code", () => {
       const signIn = at(b, "waiting-for-device").code;
       expect(words(onB.root).join(" "), "the sign-in code is nowhere on B's screen").not.toContain(signIn.replace("-", ""));
 
-      // A's screen (board 15): ten boxes for the device code, and no other box.
+      // A's screen: ten boxes for the device code, and no other box.
       onA = screensFor(a);
       await onA.screens.start("approve");
       expect(title(onA.root)).toBe("approve device");
-      expect(line(onA.root), "board 15: the slab line names the new device").toBe("New phone");
+      expect(line(onA.root), "the slab line names the new device").toBe("New phone");
       expect(boxes(onA.root, "device")).toHaveLength(10);
       expect(onA.root.querySelectorAll("input.nx-box__input"), "ten boxes and nothing else to type").toHaveLength(10);
       typedOnA = device;
       typeInto(onA.root, "device", device);
       await until("the matching code", () => a.setup.state.step === "device-approved", () => a.setup.state);
-      expect(title(onA.root), "board 17").toBe("approved");
+      expect(title(onA.root), "the approved screen").toBe("approved");
       matching = shownCode(onA.root, "Matching code");
       expect(matching).toHaveLength(10);
     };
@@ -171,7 +171,7 @@ describe("adding a device with one code", () => {
     };
     const onB = screensFor(b);
     await b.setup.askAnotherDevice();
-    expect(drawn, "board 17 after the right pick").toContain("Done");
+    expect(drawn, "the approved screen after the right pick").toContain("Done");
     expect(a.log.to("POST device/approve"), "one approval, for the device that was picked and typed").toHaveLength(1);
     expect(bodyOf(await deviceRoutes().poll(other.secret)), "the old tablet is still waiting").toEqual({ status: "pending" });
   }, 60_000);

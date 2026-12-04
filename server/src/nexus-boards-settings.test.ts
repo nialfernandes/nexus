@@ -1,6 +1,6 @@
 // The settings of the Nexus page's picture checks (e2e/nexus-board-settings.ts, used by e2e/nexus-boards.spec.ts): how much of a page may differ
 // from its board, and the flags the browser is started with. The allowed difference is what keeps a misplaced row or colour from passing, so it
-// stays where it was set (0.012) when a check fails on a machine whose letters are drawn another way (nialfernandes #822): the fix is in how the
+// stays where it was set (0.012) when a check fails on a machine whose letters are drawn another way: the fix is in how the
 // browser draws letters, not in how much difference is let through. The spec has to take both from that file, not carry a number of its own.
 
 import { readFileSync } from "node:fs";

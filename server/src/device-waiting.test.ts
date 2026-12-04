@@ -1,6 +1,5 @@
-// The owner's list of sign-ins that are still waiting: GET /device/waiting. The approving device (the plugin, boards 14 and 15 of
-// docs/design/nexus) shows the labels, one name in its slab or a list to pick from, and then checks the code a person types against the
-// key of the one chosen. The list has each sign-in's label, its sign-in code and the public key it sent (null when none), and nothing secret, it answers only the owner, a sign-in
+// The owner's list of sign-ins that are still waiting: GET /device/waiting. The approving device (the plugin) shows the labels, one name in its slab or a list to pick from,
+// and then checks the code a person types against the key of the one chosen. The list has each sign-in's label, its sign-in code and the public key it sent (null when none), and nothing secret, it answers only the owner, a sign-in
 // that was answered or has run out is not on it, and it is not searched by any code. Through the real Worker (see __fixtures__/identity-world.ts for the shape).
 
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";

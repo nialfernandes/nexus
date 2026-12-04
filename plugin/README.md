@@ -156,7 +156,7 @@ the file names every state and every event in plain words. It covers:
 - **This device approves another device.** It asks Nexus which devices are waiting and names them: one waiting is
   the slab line, several are a short list by name to pick from, none says so and offers to look again. Then the person
   types the device code, and nothing else: the one code the new device shows, checked against the key of the device named.
-  A waiting sign-in that is an **agent that joined** is drawn as the key being given to it instead (boards 31 and 31a): see
+  A waiting sign-in that is an **agent that joined** is drawn as the key being given to it instead: see
   "Giving an agent the key" below.
 - **This device approves an agent.** The person pastes the agent's public key, and
   the controller seals the vault key to it and shows the approval, for the person to save beside the agent's

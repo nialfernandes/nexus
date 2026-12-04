@@ -1,4 +1,4 @@
-// The Nexus page, the owner's own, as drawn on boards 26 to 30 (docs/design/nexus-page). It shows one view at a time: who is connected
+// The Nexus page, the owner's own, as drawn in the design reference (docs/design/nexus-page). It shows one view at a time: who is connected
 // (the owner as "you", then each agent, each with its devices, and a strip for each device waiting to be let in, with Allow and Deny),
 // adding an agent (its name, then the one command to run on it, then that it has joined), one agent (its devices and Remove agent), and
 // Settings (Sign out). A browser that is not signed in as the owner is first asked for the owner secret, on the page, and shown nothing
@@ -26,13 +26,13 @@
 //
 // A DEVICE WAITING is shown as a strip: its name and that it wants in (and as whom, when it is not the owner), and the code the device
 // shows on its own screen to compare (its key's code, or its sign-in code for a device that sent no key). A device has Allow and Deny. A
-// sign-in as an AGENT has Deny only and says where the key is given (board 28a): an agent is let in in Obsidian, where the key goes with it,
+// sign-in as an AGENT has Deny only and says where the key is given: an agent is let in in Obsidian, where the key goes with it,
 // never here. The list is asked for again every few seconds. After an agent is added, who is connected is asked for again too, until the
 // agent has a working device.
 //
 // THE KEY is never on this page: it is given in Obsidian. The page has no key, no place to type one and no button for it.
 //
-// Every refusal is shown in Nexus's own words, as it sent them, except a name that is taken, which is shown in the words drawn on board 27a.
+// Every refusal is shown in Nexus's own words, as it sent them, except a name that is taken, which is shown in the words the design draws for it.
 (function () {
   'use strict';
 
@@ -78,7 +78,7 @@
   var NEVER = 'never';
   var NOT_COPIED = 'That did not copy. Select the command and copy it.';
   var NAME_HINT = 'Lower case letters, digits and hyphens.';
-  // Where an agent's key is given (board 28a): in Obsidian, never on this page.
+  // Where an agent's key is given: in Obsidian, never on this page.
   function keyInObsidian(name) { return 'Open Obsidian on your Mac to give ' + name + ' the key.'; }
   var NO_DEVICES = 'No devices.';
 
@@ -399,12 +399,12 @@
     people.textContent = '';
     shown.forEach(function (person) { people.appendChild(personCard(person, true)); });
     nobody.hidden = shown.length > 0;
-    // Board 26a: only the owner is here.
+    // Only the owner is here.
     onlyYou.hidden = shown.length === 0 || shown.some(function (person) { return !person.owner; });
     viewConnected.className = onlyYou.hidden ? 'view view--list' : 'view view--list view--only-you';
   }
 
-  // Board 29: one agent. If it is gone (removed, or Nexus no longer lists it) the page is back on the list.
+  // One agent. If it is gone (removed, or Nexus no longer lists it) the page is back on the list.
   function renderAgent() {
     agentCard.textContent = '';
     var person = view === AGENT_VIEW ? personNamed(openAgent) : null;
@@ -497,7 +497,7 @@
     renderAll();
   }
 
-  // Removing an agent from its own view puts the page back on the list, with the Undo bar above the tabs (board 29a).
+  // Removing an agent from its own view puts the page back on the list, with the Undo bar above the tabs.
   function removeAgent(person) {
     startRemoval({ kind: 'agent', key: person.name, words: person.name + ' removed, its devices stopped', route: 'identity/remove', body: { name: person.name }, sent: false, timer: null });
   }
@@ -698,7 +698,7 @@
     openView(ADD);
   }
 
-  // The drawn words (board 27a) for a name that is already an agent; for any other name Nexus refuses, Nexus's own.
+  // The drawn words for a name that is already an agent; for any other name Nexus refuses, Nexus's own.
   function takenIn(typed, reply) {
     var isAgent = identities.some(function (person) { return person.name === typed && person.kind === AGENT; });
     return isAgent ? "There's already an agent called " + typed + '.' : wordsOf(reply);

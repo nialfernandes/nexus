@@ -1,6 +1,6 @@
-// The Nexus app icon (nialfernandes #826): four files in public/nexus (icon.svg, icon-192.png, icon-512.png, apple-touch-icon.png) that the
+// The Nexus app icon: four files in public/nexus (icon.svg, icon-192.png, icon-512.png, apple-touch-icon.png) that the
 // Worker serves to anyone beside the pages, as it serves the stylesheets, and that the head of both pages (the Nexus page and the approval page)
-// names: the tab's icon, the sized PNGs, and the one a phone's home screen takes. The top bar's mark on the drawn boards is the word "nexus" in
+// names: the tab's icon, the sized PNGs, and the one a phone's home screen takes. The top bar's mark in the design reference is the word "nexus" in
 // type, not the icon, so the page does not draw the icon there. Through the Nexus Worker with the stand-in for the asset server
 // (__fixtures__/assets.ts), the page's own files being the real ones.
 
@@ -110,7 +110,7 @@ describe("the head of both pages names the icon", () => {
     });
   }
 
-  it("and the top bar's mark stays the word nexus in type, as the boards draw it: no picture is put in the page", async () => {
+  it("and the top bar's mark stays the word nexus in type, as the design draws it: no picture is put in the page", async () => {
     const html = await (await get("/nexus/")).text();
     expect(html).toMatch(/<span class="slab__mark">nexus<\/span>/);
     for (const page of PAGES) expect(await (await get(page.path)).text(), `${page.name} draws no picture`).not.toMatch(/<img\b/i);

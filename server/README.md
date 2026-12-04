@@ -156,7 +156,7 @@ they cannot prove on Cloudflare itself.)
 
 ## The Nexus page: `/nexus/`
 
-The owner's own page, for bringing an agent or a device into Nexus from a screen and not from commands. It is drawn on boards 26 to 30
+The owner's own page, for bringing an agent or a device into Nexus from a screen and not from commands. It is drawn in the design reference
 (`docs/design/nexus-page`, with the pictures beside the code) and lives in `public/nexus/` (`index.html`, `nexus.js` and `nexus.css`, beside the
 approval page's files, which it also loads for its look). It is served at `/nexus/` by `src/plugs/cloudflare/page.ts`, to anyone, as the approval
 page is: it holds nothing private, and the owner signs in on it with the owner secret exactly as on the approval page (the header
@@ -164,18 +164,18 @@ page is: it holds nothing private, and the owner signs in on it with the owner s
 the owner's cookie is not asked). Signed out, it shows that field and nothing else. Signed in, it is one page with one view at a time, a
 slim teal bar (the nexus mark, the title, the page action, the Ask sparkle) and two tabs at the bottom, connected and settings:
 
-- **Connected** (boards 26, 26a, 26b, 26c): the owner as `you`, then each agent, each in its own card with its devices (label, `added Sat 21 Nov`,
+- **Connected**: the owner as `you`, then each agent, each in its own card with its devices (label, `added Sat 21 Nov`,
   `last used Mon 23 Nov · 11:40`), from `GET identities`. A time Nexus does not have is left out. With no agent, one line and Add an agent.
   A device waiting is a strip at the top (from `GET device/waiting`, with the code its own screen shows from `device/pending`), with Allow and Deny
   through `device/approve` and `device/deny`; the list is asked for again every few seconds. A device has Allow and Deny. A sign-in as an agent says
   whose it is and has Deny only: it is let in in Obsidian, where the key goes with it, and not on this page. **Remove** on a device goes through `token/revoke`.
-- **Add an agent** (boards 27, 27a, 28, 28a), from Add on the bar: a name (lower case letters, digits and hyphens, blocked as typed; Add is dim until it
+- **Add an agent**, from Add on the bar: a name (lower case letters, digits and hyphens, blocked as typed; Add is dim until it
   is good), through `POST identity` with kind `agent`; a name that is already an agent is told so under the field. Then the one command to run on the
   agent, with Copy: `nexus-agent join <name> > <name>.env`, and a bar that moves while the page waits (the agent's sign-in shows as a strip above it,
   saying where the key is given). Once the agent has a working device the page says it has joined and sends the owner to Obsidian: **the key is given
   there and never on this page**, which has no key, no field and no button for it.
-- **An agent** (boards 29, 29a): tap an agent's name on the list. Its devices, when it joined, and Remove agent (`identity/remove`).
-- **Settings** (board 30): Sign out, which lets go of the owner secret the page holds (a browser that holds the owner's cookie is known again
+- **An agent**: tap an agent's name on the list. Its devices, when it joined, and Remove agent (`identity/remove`).
+- **Settings**: Sign out, which lets go of the owner secret the page holds (a browser that holds the owner's cookie is known again
   when the page is opened: Nexus has no route that takes the cookie away), and Aus Apps in the bar. The rows that would need the vault key or the
   Recovery Key on the website are not built.
 - **Undo:** every Remove goes at once and an ink bar above the tabs says so, with Undo. The call is sent only when the wait (eight seconds) has
@@ -186,9 +186,9 @@ Both pages' heads name the Nexus app icon (`icon.svg`, `icon-192.png`, `icon-512
 Every refusal is shown in Nexus's own words, as the server sent them (a name that is already an agent is shown in the drawn words). `src/nexus-page*.test.ts`
 run the page's own script against a fake of Nexus (`src/__fixtures__/nexus-page-answers.ts`, held to the real routes' answers wherever a real
 route exists), `e2e/nexus.spec.ts` looks at it in a browser at a phone's width and a desktop's, and `e2e/nexus-boards.spec.ts` reaches each drawn state
-and holds the page against that board's picture. The boards have grey, unhinted letters, so that spec starts its browser with flags that draw them so
-whatever the machine's font settings ask for (`e2e/nexus-board-settings.ts`, which also holds the share of a page that may differ from its board; a
-machine that asks for sub-pixel text, with coloured letter edges, failed five boards on GitHub before the flags).
+and holds the page against that state's picture. The pictures have grey, unhinted letters, so that spec starts its browser with flags that draw them so
+whatever the machine's font settings ask for (`e2e/nexus-board-settings.ts`, which also holds the share of a page that may differ from its picture; a
+machine that asks for sub-pixel text, with coloured letter edges, failed five picture checks on GitHub before the flags).
 
 ## A vault that was kept in plain text
 

@@ -1,7 +1,7 @@
 /* THE DEVICE APPROVAL PAGE'S STYLESHEET: a reset, the token variables (the light set as drawn), and the layout. Every colour,
    space, radius and font below the token block is read from those tokens, and the page loads nothing from outside Nexus (the
-   three typefaces are served beside it, in fonts/). The look is docs/design/nexus boards 1 to 5 of the nialfernandes repository.
-   Those boards are drawn light only, and so is the page: it has no dark set, whatever the device's setting, until one is drawn.
+   three typefaces are served beside it, in fonts/). The look is the design reference's.
+   That reference is drawn light only, and so is the page: it has no dark set, whatever the device's setting, until one is drawn.
    A host that wants its own look changes the values in the token block. */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -235,8 +235,8 @@ body {
   color: var(--ink);
 }
 
-/* The owner-secret card: one field, in the look of a code box, and one button. Not drawn on a board yet. The box being typed in
-   has a teal outline, and a wrong secret turns it red, as a wrong code does on board 16. */
+/* The owner-secret card: one field, in the look of a code box, and one button. Not drawn in the design reference yet. The box being typed in
+   has a teal outline, and a wrong secret turns it red, as a wrong code does in the plugin's code boxes. */
 .owner {
   display: flex;
   flex-direction: column;

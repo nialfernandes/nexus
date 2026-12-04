@@ -199,7 +199,7 @@ describe("a code lasts ten minutes", () => {
 
 describe("a code that is gone says why", () => {
   // The status is the same for both (the page and the plugin read it), and each has its own words and its own `reason`: the approval
-  // page draws "code ran out" for one and "code used" for the other, each in the words Nexus sent (boards 4 and 5).
+  // page draws "code ran out" for one and "code used" for the other, each in the words Nexus sent.
   it("says used for a code that was allowed, one that was denied, and an answer that lost to another answer", async () => {
     const allowed = await started("lab-why-allowed");
     bodyOf(await device(owner).approve(allowed.code));

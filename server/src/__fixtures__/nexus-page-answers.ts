@@ -66,15 +66,15 @@ export const WORKED = {
 export const sydneyNovember = (day: number, hour = 0, minute = 0): number => Date.UTC(2026, 10, day, hour - 11, minute);
 
 /**
- * The people on the drawn boards 26 to 30 (docs/design/nexus-page), so a screenshot of the page can be held up beside a board's picture.
- * Every name, date and code here is the boards' own SAMPLE data, used only to draw the same screen: none of it is a real value, and no
+ * The people in the design reference (docs/design/nexus-page), so a screenshot of the page can be held up beside its picture.
+ * Every name, date and code here is the design's own SAMPLE data, used only to draw the same screen: none of it is a real value, and no
  * test treats it as one.
  */
 export const BOARD = {
   owner: "nial",
   agent: "scribe",
   newAgent: "lab-m",
-  /** The device waiting on board 26b, and the code its own screen shows. */
+  /** The device that is waiting, and the code its own screen shows. */
   waiting: { code: "ABCD-EFGH", label: "iPhone", identity: "nial", deviceKey: null, deviceCode: "ABCD-EFGH" },
 } as const;
 

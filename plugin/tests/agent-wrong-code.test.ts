@@ -1,5 +1,5 @@
-// Board 31a over the real command, the real plugin and the real server code: `nexus-agent join scribe` is waiting, and the owner types a
-// code that is not scribe's agent code into the plugin's board 31 screen. Every box turns red and the screen says "That code does not match."
+// The wrong-agent-code screen over the real command, the real plugin and the real server code: `nexus-agent join scribe` is waiting, and the owner types a
+// code that is not scribe's agent code into the plugin's give-the-key screen. Every box turns red and the screen says "That code does not match."
 // with the red box "scribe does not get the key". Nothing is handed over: no approval is sent, Nexus holds no sealed key for the sign-in, and
 // join is still waiting with nothing printed on standard output. The owner may type again (a second wrong try shows the same screen, no
 // counter, no lock-out), and the right code then gives the key and join ends with done.
@@ -39,8 +39,8 @@ afterEach(() => {
 const title = (root: HTMLElement): string => root.querySelector(".nx-slab__title")?.textContent ?? "";
 const redBoxes = (root: HTMLElement): number => root.querySelectorAll(".nx-box--wrong").length;
 
-/** The words of board 31a for the characters typed. */
-const board31a = (typedCode: string): string[] => [
+/** The words of the wrong-agent-code screen for the characters typed. */
+const wrongAgentCodeWords = (typedCode: string): string[] => [
   "nexus",
   "give the key",
   "scribe has joined.",
@@ -53,7 +53,7 @@ const board31a = (typedCode: string): string[] => [
 ];
 
 describe("a wrong agent code", () => {
-  it("shows board 31a and gives nothing: join keeps waiting; a second wrong try shows the same screen; the right code then gives the key", async () => {
+  it("shows the wrong-agent-code screen and gives nothing: join keeps waiting; a second wrong try shows the same screen; the right code then gives the key", async () => {
     forbidFetch();
     const { device: mac } = await firstRun(world, { files: { "Ideas/one.md": "a note\n" }, name: "Owner's Mac" });
     await mac.engine.sync();
@@ -66,13 +66,13 @@ describe("a wrong agent code", () => {
         went = true;
         const code = agentCodeIn(printed.stderr);
         await owner.screens.start("approve");
-        await until("board 31", () => title(owner.root) === "give the key", () => mac.setup.state);
+        await until("the give-the-key screen", () => title(owner.root) === "give the key", () => mac.setup.state);
 
         // First wrong try: one character is not scribe's.
         const first = slipped(code);
         typeInto(owner.root, "device", first);
-        await until("board 31a", () => redBoxes(owner.root) === 10, () => mac.setup.state);
-        expect(words(owner.root)).toEqual(board31a(first));
+        await until("the wrong-agent-code screen", () => redBoxes(owner.root) === 10, () => mac.setup.state);
+        expect(words(owner.root)).toEqual(wrongAgentCodeWords(first));
         expect(buttons(owner.root)).toEqual(["Cancel"]);
         expect(mac.log.to("POST device/approve"), "nothing was sent").toEqual([]);
         expect(hostileServer().approvalsHeld(), "Nexus holds no sealed key for anyone").toBe(0);
@@ -86,7 +86,7 @@ describe("a wrong agent code", () => {
         typeInto(owner.root, "device", another, 9);
         await until("the second refusal", () => refusals() > before, () => mac.setup.state);
         expect(redBoxes(owner.root)).toBe(10);
-        expect(words(owner.root)).toEqual(board31a(`${code.slice(0, 9)}${another}`));
+        expect(words(owner.root)).toEqual(wrongAgentCodeWords(`${code.slice(0, 9)}${another}`));
         expect(mac.log.to("POST device/approve"), "still nothing was sent").toEqual([]);
         expect(hostileServer().approvalsHeld()).toBe(0);
         expect(owner.closed()).toBe(0);
@@ -122,10 +122,10 @@ describe("a wrong agent code", () => {
         server.swapDeviceKey(signIn, encodeBase64(theirs.publicKey));
 
         await owner.screens.start("approve");
-        await until("board 31", () => title(owner.root) === "give the key", () => mac.setup.state);
+        await until("the give-the-key screen", () => title(owner.root) === "give the key", () => mac.setup.state);
         typeInto(owner.root, "device", code); // exactly what scribe's own screen said
-        await until("board 31a", () => redBoxes(owner.root) === 10, () => mac.setup.state);
-        expect(words(owner.root)).toEqual(board31a(code));
+        await until("the wrong-agent-code screen", () => redBoxes(owner.root) === 10, () => mac.setup.state);
+        expect(words(owner.root)).toEqual(wrongAgentCodeWords(code));
         expect(mac.log.to("POST device/approve"), "nothing was sealed to Nexus's key").toEqual([]);
         expect(server.approvalsHeld()).toBe(0);
         // The owner cancels, and turns the sign-in down so join ends.

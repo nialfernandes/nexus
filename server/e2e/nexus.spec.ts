@@ -77,7 +77,7 @@ for (const width of [375, 1280]) {
       await signIn(page);
       const picture = async (name: string) => testInfo.attach(name, { body: await page.screenshot({ animations: "disabled", caret: "hide" }), contentType: "image/png" });
 
-      // Board 26b: who is connected, with the device waiting as a strip at the top and the list's line gone.
+      // Who is connected, with the device waiting as a strip at the top and the list's line gone.
       await expect(page.locator(".person__name")).toHaveText(["you", "scribe"]);
       await expect(page.locator(".device__label")).toHaveText(["MacBook", "scribe-box"]);
       await expect(page.locator(".device__when")).toHaveText(["added Sat 12 Sep", "last used Sun 13 Sep · 09:30", "added Mon 14 Sep", "last used never"]);
@@ -90,23 +90,23 @@ for (const width of [375, 1280]) {
       await expectLayout(page, ".strip");
       await expectLayout(page, ".person");
       await expectLayout(page, ".tabs");
-      await picture("board 26b: a device waiting");
+      await picture("a device waiting");
 
-      // Allow approves it, and the iPhone is listed under you: board 26.
+      // Allow approves it, and the iPhone is listed under you.
       await page.getByRole("button", { name: "Allow iPhone", exact: true }).click();
       await expect(page.locator(".strip")).toHaveCount(0);
       await expect(page.locator(".device__label")).toHaveText(["MacBook", "iPhone", "scribe-box"]);
       expect(fake.callsTo("device/approve", "POST").map((call) => call.body), "approved once, by its code").toEqual([{ code: WORKED.waiting.code }]);
-      await picture("board 26: connected");
+      await picture("connected");
 
-      // Add (the bar's) opens board 27: the name, with Add dim.
+      // Add (the bar's) opens the add form: the name, with Add dim.
       await page.locator("#add-open").click();
       await expect(page.locator("#title")).toHaveText("add an agent");
       await expect(page.locator("#add-go")).toBeDisabled();
       await expectLayout(page, "#add-card");
-      await picture("board 27: add an agent");
+      await picture("add an agent");
 
-      // Board 28: lab-m is added, and the command to run on it is shown with Copy, and that it is waiting.
+      // Agent added: lab-m is added, and the command to run on it is shown with Copy, and that it is waiting.
       await page.locator("#agent-name").pressSequentially("lab-m");
       await page.getByRole("button", { name: "Add", exact: true }).click();
       await expect(page.locator("#command-text")).toHaveText("nexus-agent join lab-m > lab-m.env");
@@ -123,9 +123,9 @@ for (const width of [375, 1280]) {
       await page.getByRole("button", { name: "Copy", exact: true }).click();
       await expect(page.locator("#copy")).toHaveText("Copied");
       expect(await page.evaluate(() => navigator.clipboard.readText()), "the clipboard holds the command").toBe("nexus-agent join lab-m > lab-m.env");
-      await picture("board 28: agent added, waiting");
+      await picture("agent added, waiting");
 
-      // Back on the list lab-m is there with no devices. Opening scribe is board 29; Remove agent goes back to the list with Undo (29a).
+      // Back on the list lab-m is there with no devices. Opening scribe shows the agent; Remove agent goes back to the list with Undo.
       await page.getByRole("button", { name: "Back", exact: true }).click();
       await expect(page.locator(".person__name")).toHaveText(["you", "scribe", "lab-m"]);
       await expect(page.locator(".person").nth(2).locator(".card__quiet")).toHaveText("No devices.");

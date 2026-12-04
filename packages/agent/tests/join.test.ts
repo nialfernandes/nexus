@@ -3,7 +3,7 @@
 // approving device does it: it asks Nexus which sign-ins wait, seals the vault key to the key Nexus lists for this one, and allows the
 // sign-in with the sealed key) gives it the key; and join ends with the four values the other commands read, on standard output only.
 //
-// What the test checks about the owner's side is only what the server sees: the plugin's own approving device, and the board that asks
+// What the test checks about the owner's side is only what the server sees: the plugin's own approving device, and the screen that asks
 // the owner for the agent code, are in plugin/tests/agent-join-worked-example.test.ts.
 
 import { deviceKeyCode, generateDeviceKeyPair, sealApproval } from "@nexus/crypto";

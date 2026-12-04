@@ -8,7 +8,7 @@
 
     <title>Nexus</title>
 
-    <!-- The Nexus app icon (nialfernandes #826), served beside the page like its stylesheet: the tab's icon, the sized PNGs for a browser that
+    <!-- The Nexus app icon, served beside the page like its stylesheet: the tab's icon, the sized PNGs for a browser that
          has no SVG icons, and the one a phone's home screen takes. -->
     <link rel="icon" type="image/svg+xml" href="/nexus/icon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="/nexus/icon-192.png" />
@@ -19,12 +19,12 @@
     <link rel="stylesheet" href="/nexus/nexus.css" />
   </head>
   <body>
-    <!-- THE NEXUS PAGE, the owner's own, as drawn on boards 26 to 30 (docs/design/nexus-page): who is connected (the owner, then each agent,
+    <!-- THE NEXUS PAGE, the owner's own, as drawn in the design reference (docs/design/nexus-page): who is connected (the owner, then each agent,
          each with its devices), a device waiting to be let in, adding an agent, one agent with its Remove, and Settings. It is one page
          that shows one view at a time (connected, add an agent, an agent, settings); nexus.js asks Nexus and fills it in. The owner signs
          in on it with the owner secret exactly as on the approval page, and until then the owner card is the only thing shown: the top
          bar's buttons, every view and the tabs are hidden until the owner is known. Everything Nexus sent (a name, a label, a code) goes
-         in as text, never as markup. The look is the approval page's own (approve.css) with the slab, cards, tabs and Undo bar of the boards (nexus.css). -->
+         in as text, never as markup. The look is the approval page's own (approve.css) with the slab, cards, tabs and Undo bar of the design reference (nexus.css). -->
     <div class="page">
       <header class="slab">
         <div class="slab__row">
@@ -79,21 +79,21 @@
           <!-- Nexus's own words for a call it refused (a code that ran out, a remove that failed). -->
           <p class="card__quiet card__quiet--fault" id="alert" role="alert" hidden></p>
 
-          <!-- Devices waiting to be let in, one strip each, above the list (board 26b) and above the agent that was just added (board 28). -->
+          <!-- Devices waiting to be let in, one strip each, above the list and above the agent that was just added. -->
           <ul class="strips" id="waiting" aria-label="Devices waiting" hidden></ul>
 
-          <!-- Board 26, 26a, 26c, 29a: who is connected, one card for the owner and one for each agent. -->
+          <!-- The list: who is connected, one card for the owner and one for each agent. -->
           <div class="view view--list" id="view-connected">
             <ul class="people" id="people"></ul>
             <p class="card__quiet" id="nobody" hidden>Nobody is connected.</p>
-            <!-- Board 26a: nobody but the owner is connected yet. -->
+            <!-- Only the owner: nobody else is connected yet. -->
             <div class="only-you" id="only-you" hidden>
               <p class="only-you__words">No agent is connected yet. Add one to let it read your notes.</p>
               <button type="button" class="pill pill--main" id="add-first">Add an agent</button>
             </div>
           </div>
 
-          <!-- Boards 27 to 28a: the name of a new agent, then the one command to run on it, then that it has joined. -->
+          <!-- Adding an agent: the name of a new agent, then the one command to run on it, then that it has joined. -->
           <div class="view" id="view-add" hidden>
             <section class="card" id="add-card" aria-label="Add an agent">
               <form class="add-form" id="add-form" autocomplete="off" novalidate>
@@ -107,7 +107,7 @@
               <p class="card__quiet card__quiet--fault" id="add-alert" role="alert" hidden></p>
             </section>
 
-            <!-- Board 28: the command, with Copy, and the wait for the agent to join. -->
+            <!-- Agent added: the command, with Copy, and the wait for the agent to join. -->
             <section class="card" id="command" aria-label="The command to run on the agent" hidden>
               <p class="field__label" id="command-label">COMMAND</p>
               <pre class="command__text" id="command-text" aria-labelledby="command-label"></pre>
@@ -120,7 +120,7 @@
               </div>
             </section>
 
-            <!-- Board 28a: the agent has a working device. The key is given in Obsidian: this card has no key, no field and no button. -->
+            <!-- Agent joined: the agent has a working device. The key is given in Obsidian: this card has no key, no field and no button. -->
             <section class="card" id="joined" aria-label="The agent has joined" hidden>
               <div class="joined__head">
                 <span class="joined__tick" aria-hidden="true">
@@ -133,7 +133,7 @@
             </section>
           </div>
 
-          <!-- Board 29: one agent, with its devices and Remove agent. -->
+          <!-- One agent, with its devices and Remove agent. -->
           <div class="view view--agent" id="view-agent" hidden>
             <ul class="people" id="agent-card"></ul>
             <div class="agent-remove">
@@ -141,14 +141,14 @@
             </div>
           </div>
 
-          <!-- Board 30: Settings. -->
+          <!-- Settings. -->
           <div class="view" id="view-settings" hidden>
             <div class="actions">
               <button type="button" class="pill pill--quiet" id="sign-out">Sign out</button>
             </div>
           </div>
 
-          <!-- The Undo bar sits above the tabs (boards 26c and 29a). A removal waits here for a few seconds: Undo puts it back and nothing is
+          <!-- The Undo bar sits above the tabs. A removal waits here for a few seconds: Undo puts it back and nothing is
                sent; when the time is up the call goes. -->
           <div class="dock">
             <ul class="undo" id="undo" aria-label="Removed" hidden></ul>

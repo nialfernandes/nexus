@@ -117,7 +117,7 @@ describe("the Nexus page is served at /nexus/", () => {
     expect(sheet, "a dark set").not.toMatch(/prefers-color-scheme/i);
     expect(html, "the page asks for the light scheme alone").toMatch(/<meta name="color-scheme" content="light"/);
     // Every variable it reads is one the approval page's stylesheet declares (it is loaded first) or its own token block does (the few values the
-    // boards need and the approval page has no token for), so none is missing.
+    // design needs and the approval page has no token for), so none is missing.
     const declared = new Set([...(await fetchLinked("/nexus/approve.css")).match(/--[a-z0-9-]+(?=\s*:)/gi)!, ...sheet.match(/--[a-z0-9-]+(?=\s*:)/gi)!]);
     const read = new Set([...sheet.matchAll(/var\(\s*(--[a-z0-9-]+)/gi)].map((m) => m[1]));
     expect([...read].filter((name) => !declared.has(name!)), "variables read but declared nowhere").toEqual([]);
@@ -197,7 +197,7 @@ describe("the Nexus page, signed in as the owner (the owner's cookie)", () => {
     expect(page.el.people.all().map((e) => e.textContent).join(" "), "no 1970, no NaN, no Invalid Date").not.toMatch(/1970|NaN|Invalid/);
   });
 
-  it("shows only the owner's card, one line and Add an agent when no agent is connected (board 26a), and Add an agent opens the add form", async () => {
+  it("shows only the owner's card, one line and Add an agent when no agent is connected, and Add an agent opens the add form", async () => {
     const fake = new FakeNexus({ knownOwner: true, waiting: [] });
     fake.identities = fake.identities.slice(0, 1);
     const page = await openNexusPage(fake);
@@ -228,7 +228,7 @@ describe("the Nexus page, signed in as the owner (the owner's cookie)", () => {
     expect(page.el.waiting.textsOf("strip__words")).toEqual(["iPhone wants in", "scribe-box wants in as scribe"]);
     const buttons = page.el.waiting.all().filter((e) => e.tag === "button").map((e) => e.attributes["aria-label"]);
     expect(buttons, "the device: Allow and Deny; the agent: Deny only").toEqual(["Allow iPhone", "Deny iPhone", "Deny scribe-box"]);
-    expect(page.el.waiting.textsOf("strip__key"), "board 28a's words, for the agent's strip alone").toEqual(["Open Obsidian on your Mac to give scribe the key."]);
+    expect(page.el.waiting.textsOf("strip__key"), "the words for an agent that joined, for the agent's strip alone").toEqual(["Open Obsidian on your Mac to give scribe the key."]);
 
     // Deny on the agent's strip is sent as any other is, and nothing on the page can allow it.
     page.el.waiting.button("Deny scribe-box").click();
@@ -395,7 +395,7 @@ describe("the Nexus page, signed in as the owner (the owner's cookie)", () => {
     expect(page.el.joined.hidden).toBe(false);
     expect(page.el.command.hidden).toBe(true);
     expect(page.el.waiting.hidden, "the strip is gone").toBe(true);
-    expect(page.el.line.textContent, "board 28a, not the line about allowing").toBe("lab-m has joined.");
+    expect(page.el.line.textContent, "the words for an agent that joined, not the line about allowing").toBe("lab-m has joined.");
     expect(page.el["joined-title"].textContent).toBe("lab-m joined");
     expect(page.el["joined-words"].textContent).toBe("Open Obsidian on your Mac to give lab-m the key.");
 
